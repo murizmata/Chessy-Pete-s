@@ -1,233 +1,84 @@
-# 🍕 Cheesy Pete’s
+# Cheesy Pete’s — Proyecto UT3
 
-### Aplicación de consola para gestionar pedidos y controlar la caja del día
+Aplicación de consola de **Introducción a la Programación de 2.º de SMR** del CI María Ana Sanz. La pizzería prepara y cobra pedidos y, en esta unidad, también permite recuperar tickets y analizar las ventas de la sesión. Cada estudiante parte del proyecto de su propio negocio de la UT2.
 
-Proyecto de ejemplo de **Introducción a la Programación de 2.º de SMR**, desarrollado en **C#** en el **CI María Ana Sanz**.
+[Cheesy Pete’s en la UT2](https://github.com/murizmata/Chessy-Pete-s/tree/main)
 
-Permite configurar una pizza, añadir ingredientes, elegir la entrega, cobrar el pedido y consultar las ventas de la sesión.
+## Ejecutar
 
----
-
-## 🎯 Objetivo didáctico
-
-Aplicar los contenidos básicos de programación:
-
-- Tipos de variables: `int`, `decimal`, `string` y `bool`.
-- Operadores aritméticos, relacionales y lógicos.
-- Condicionales: `if`, `else if` y `else`.
-- Bucles `for`, `while` y `do-while`.
-- Entrada y salida mediante la consola.
-- Contadores, acumuladores y cálculo de máximos.
-
-Toda la lógica está en **`Program.cs`**, dentro de `Main`, sin métodos propios adicionales, arrays, listas ni bases de datos.
-
-## ⚙️ Requisitos
-
-- **SDK de .NET 10**, correspondiente al destino `net10.0` del proyecto.
-- **Visual Studio Code** u otro editor compatible.
-- **Git**, si se desea clonar el repositorio.
-
-Para comprobar los SDK instalados:
+Ejecuta estos comandos con el **SDK de .NET 10** y Git instalados.
 
 ```bash
-dotnet --list-sdks
-```
-
-## 🚀 Cómo ejecutar el proyecto
-
-### Clonar el repositorio
-
-```bash
-git clone https://github.com/murizmata/Chessy-Pete-s.git
+git clone --branch ut3 https://github.com/murizmata/Chessy-Pete-s.git
 cd Chessy-Pete-s
-```
-
-### Ejecutar la aplicación
-
-Desde la carpeta que contiene el archivo `.csproj`:
-
-```bash
 dotnet run
 ```
 
-También puedes descargar el repositorio desde **Code → Download ZIP**, descomprimirlo y abrir la carpeta en Visual Studio Code.
+Si ya tienes el repositorio clonado, ejecuta `git fetch origin` y `git switch ut3` desde su carpeta. También puedes abrir la rama `ut3` en GitHub y elegir **Code → Download ZIP**.
 
-## 📋 Menú principal
+## Qué hace la aplicación
 
 | Opción | Función |
-|---|---|
-| `1` | Crear y cobrar un nuevo pedido. |
-| `2` | Consultar la caja del día. |
-| `0` | Mostrar el resumen final y salir. |
+| --- | --- |
+| 1 | Crear y cobrar un pedido. Los extras se pueden añadir y quitar antes del cobro. |
+| 2 | Consultar la caja con el número de pedidos, la recaudación, la media y el pedido más caro. En caso de empate, aparece el primero. |
+| 3 | Ver los pedidos cobrados en orden y consultar su ticket por número. Introduce `0` para volver. |
+| 4 | Contar los pedidos por tamaño y forma de entrega, con totales por fila y columna. |
+| 5 | Ver una ficha breve del último pedido. Es la ampliación con `ArrayList`. |
+| 0 | Mostrar el cierre de caja y terminar la sesión. |
 
-El menú se repite hasta elegir la opción de salida.
+El programa registra los pedidos cuando se ha completado el cobro. Al abrir la aplicación se inicia una sesión con los contadores a cero y el historial vacío.
 
-## 🛒 Cómo se tramita un pedido
+## Precios y cobro
 
-1. Introducir el nombre del cliente.
-2. Seleccionar el tamaño de la pizza.
-3. Añadir los ingredientes adicionales.
-4. Elegir recogida en local o reparto a domicilio.
-5. Consultar el importe y el descuento.
-6. Introducir el dinero entregado.
-7. Calcular el cambio y actualizar la caja.
-8. Mostrar el ticket.
+| Tamaño | Precio | Extra | Precio |
+| --- | ---: | --- | ---: |
+| Pequeña | 6,00 € | Jamón | 1,50 € |
+| Mediana | 9,00 € | Champiñones | 1,00 € |
+| Grande | 12,00 € | Extra de queso | 1,50 € |
+|  |  | Atún | 2,00 € |
 
-Cada pedido contiene **una pizza**. Se pueden tramitar varios pedidos consecutivos.
+Elige **recogida en local** sin suplemento o **reparto a domicilio** por 2,50 €. En el segundo caso se pide la dirección. El 10 % de descuento se aplica al precio de la pizza más sus ingredientes si ese subtotal alcanza 12,00 €. El suplemento de reparto se añade después del descuento.
 
-## 💶 Precios
+En el menú de extras, los números positivos añaden ingredientes, `-1` permite retirar uno de los elegidos y `0` termina la selección. Cada extra se cobra una vez como máximo. Tras un pago insuficiente, vuelve a introducir el importe completo. Las entradas decimales utilizan el separador regional del equipo.
 
-Todas las pizzas incluyen **tomate y queso**.
+## Estructuras de datos
 
-### Tamaños
+| Estructura | Uso en el proyecto |
+| --- | --- |
+| `string[]` y `decimal[]` | Los tamaños, modalidades y precios tienen posiciones fijas. El mismo índice identifica el nombre y el precio de cada opción. |
+| `List<string>` | Los extras de un pedido cambian al añadir o quitar. También guarda los nombres de clientes del historial. |
+| `List<decimal>` | Guarda los importes finales. Cada posición corresponde al mismo pedido en la lista de clientes. |
+| `Dictionary<string, decimal>` | Cada nombre de extra es una clave y su precio es el valor. El menú y el cálculo de extras se alimentan del mismo catálogo. |
+| `Dictionary<int, string>` | El número de pedido es la clave y el texto del ticket es el valor. `ContainsKey` permite comprobar si existe antes de recuperarlo. |
+| `int[,]` | Cada fila es un tamaño y cada columna es una forma de entrega. Una celda aumenta cuando se cobra un pedido de esa combinación. |
+| `ArrayList` | La ficha rápida combina un número de pedido, un nombre y un importe en posiciones fijas. Solo se crea al consultar la ficha. |
 
-| Tamaño | Precio base |
-|---|---:|
-| Pequeña | 6,00 € |
-| Mediana | 9,00 € |
-| Grande | 12,00 € |
+## Métodos y archivos
 
-### Ingredientes adicionales
+| Archivo | Responsabilidad |
+| --- | --- |
+| `Program.cs` | Crea las colecciones de la sesión y dirige el menú. |
+| `Pedidos.cs` | Contiene el catálogo y los métodos de selección, cálculo, cobro y generación del ticket. |
+| `Consultas.cs` | Recorre las colecciones para mostrar caja, historial, informe y ficha. |
+| `Consola.cs` | Reúne las lecturas, validaciones de entrada y formato de importes. |
 
-| Ingrediente | Suplemento |
-|---|---:|
-| Jamón | 1,50 € |
-| Champiñones | 1,00 € |
-| Extra de queso | 1,50 € |
-| Atún | 2,00 € |
+El ejemplo usa métodos estáticos. Por ejemplo, `ElegirExtras` devuelve una lista, `CalcularDescuento` devuelve un importe y `MostrarInforme` recibe la matriz y muestra sus datos por consola. Los archivos agrupan métodos y datos fijos del catálogo.
 
-La selección de ingredientes se repite hasta introducir `0`.
+## Prueba de una sesión
 
-Cada ingrediente puede añadirse **una sola vez**. Si se repite, la aplicación avisa y no vuelve a cobrarlo. También es posible pedir una pizza sin ingredientes adicionales.
+1. Cobra a **Ana** una pequeña sin extras para recoger. El total es **6,00 €**.
+2. Cobra a **Leo** una mediana con jamón y extra de queso, con reparto. El subtotal alcanza 12,00 €. El descuento es 1,20 €, el total es **13,30 €** y el cambio sobre 20,00 € es **6,70 €**.
+3. Cobra a **Irati** una grande sin extras para recoger. El total es **10,80 €**.
+4. Consulta la caja. Debe mostrar **3 pedidos**, **30,10 €** de recaudación, **10,03 €** de media y a **Leo** con el pedido más caro.
+5. En el historial, consulta el ticket **2** y luego un número inexistente, como el **99**. La aplicación muestra el ticket de Leo y un aviso para el número inexistente.
+6. Comprueba el informe.
 
-### Forma de entrega
+| Tamaño | Recogida | Reparto | Total |
+| --- | ---: | ---: | ---: |
+| Pequeña | 1 | 0 | 1 |
+| Mediana | 0 | 1 | 1 |
+| Grande | 1 | 0 | 1 |
+| **Total** | **2** | **1** | **3** |
 
-| Modalidad | Suplemento |
-|---|---:|
-| Recogida en local | 0,00 € |
-| Reparto a domicilio | 2,50 € |
-
-La dirección se solicita únicamente cuando se elige reparto.
-
-## 🏷️ Descuento
-
-Cuando el precio de la pizza con sus ingredientes es **igual o superior a 12 €**, se aplica un **10 % de descuento** sobre ese importe.
-
-El suplemento de reparto:
-
-- No cuenta para alcanzar el mínimo de 12 €.
-- No recibe descuento.
-- Se añade después de descontar la promoción.
-
-**Cálculos:**
-
-```text
-Subtotal de la pizza = precio base + ingredientes
-Descuento = subtotal × 0,10, si el subtotal alcanza 12 €
-Total = subtotal − descuento + reparto
-Cambio = dinero entregado − total
-```
-
-### Ejemplo
-
-Pedido de una pizza mediana con jamón y extra de queso, enviada a domicilio:
-
-| Concepto | Importe |
-|---|---:|
-| Pizza mediana | 9,00 € |
-| Jamón | 1,50 € |
-| Extra de queso | 1,50 € |
-| Subtotal | 12,00 € |
-| Descuento del 10 % | −1,20 € |
-| Reparto | 2,50 € |
-| **Total** | **13,30 €** |
-| Dinero entregado | 20,00 € |
-| **Cambio** | **6,70 €** |
-
-## 🧾 Ticket
-
-El justificante muestra:
-
-- Número de pedido y nombre del cliente.
-- Tamaño e ingredientes seleccionados.
-- Forma de entrega y dirección, cuando corresponde.
-- Precio base, ingredientes, subtotal, descuento y reparto.
-- Total, importe entregado y cambio.
-
-Los importes se presentan con **dos decimales**.
-
-## 📊 Caja del día
-
-La aplicación mantiene las siguientes estadísticas durante la sesión:
-
-| Dato | Descripción |
-|---|---|
-| Pedidos realizados | Número de pedidos cobrados. |
-| Recaudación | Suma de los importes finales de los pedidos. |
-| Importe medio | Recaudación dividida entre los pedidos realizados. |
-| Pedido más caro | Mayor importe final registrado. |
-| Cliente del pedido más caro | Nombre del cliente asociado al máximo. |
-
-Si todavía no hay pedidos, se muestra un aviso y no se calcula la media.
-
-Si varios pedidos tienen el mismo importe máximo, se conserva el primero.
-
-> Los datos se mantienen únicamente mientras el programa está abierto. Al cerrarlo, se pierden. No se guarda un historial de pedidos.
-
-## ✅ Validaciones incluidas
-
-- Opciones numéricas dentro del rango de cada menú.
-- Nombre del cliente no vacío ni formado únicamente por espacios.
-- Control de ingredientes repetidos.
-- Dirección obligatoria para el reparto.
-- Dinero entregado suficiente para pagar.
-- Consulta de caja sin pedidos, evitando dividir entre cero.
-
-Cuando el pago es insuficiente, se solicita de nuevo **el importe completo**. Los intentos no se acumulan.
-
-### Alcance de las entradas numéricas
-
-Esta versión supone que el usuario introduce números del tipo esperado.
-
-Introducir letras, dejar vacía una entrada numérica o escribir un formato incompatible puede provocar una excepción. La gestión de estos casos queda fuera del alcance de este ejemplo.
-
-El separador decimal depende de la configuración regional del equipo: puede ser coma o punto.
-
-## 🧠 Utilidades que aparecen en el código
-
-| Expresión | Para qué se utiliza |
-|---|---|
-| `int.Parse(...)` | Convertir un texto numérico en un entero. |
-| `Convert.ToDecimal(...)` | Convertir la entrada en un valor decimal para el pago. |
-| `ToString("F2")` | Mostrar un número con dos decimales sin modificar la variable. |
-| `Trim()` | Obtener el texto sin espacios al principio ni al final. |
-| `?? ""` | Usar una cadena vacía si la lectura devuelve `null`. |
-| `!` después de `ReadLine()` | Suprimir el aviso de posible valor nulo; no valida la entrada. |
-
-## 🧪 Comprobaciones propuestas
-
-Estas pruebas permiten revisar el funcionamiento:
-
-| Prueba | Resultado esperado |
-|---|---|
-| Consultar caja al iniciar | Aviso de que todavía no hay pedidos. |
-| Pequeña sin extras, recogida y pago de 10 € | Total de 6,00 € y cambio de 4,00 €. |
-| Mediana con jamón y extra de queso, reparto y pago de 20 € | Total de 13,30 € y cambio de 6,70 €. |
-| Pequeña con atún y reparto | Total de 10,50 €, sin descuento. |
-| Añadir dos veces el mismo ingrediente | Aviso; el ingrediente solo se cobra una vez. |
-| Introducir un pago insuficiente | Solicita de nuevo el importe completo. |
-| Crear un segundo pedido | Reinicia los datos del pedido y conserva la caja. |
-
-## 📁 Archivos del proyecto
-
-| Archivo | Contenido |
-|---|---|
-| `Program.cs` | Código de la aplicación. |
-| `Chessy-Pete-s.csproj` | Configuración del proyecto de C#. |
-| `README.md` | Descripción e instrucciones de uso. |
-
-Las carpetas `bin/` y `obj/` contienen archivos generados al compilar y pueden excluirse del control de versiones mediante `.gitignore`.
-
----
-
-**CI María Ana Sanz · SMR2 · Introducción a la Programación**
+Prueba también a abrir las consultas al iniciar, repetir o retirar un extra, facilitar un pago insuficiente y generar dos pedidos con el mismo importe máximo.
