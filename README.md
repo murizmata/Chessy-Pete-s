@@ -56,14 +56,18 @@ En el menú de extras, los números positivos añaden ingredientes, `-1` permite
 
 ## Métodos y archivos
 
-| Archivo | Responsabilidad |
-| --- | --- |
-| `Program.cs` | Crea las colecciones de la sesión y dirige el menú. |
-| `Pedidos.cs` | Contiene el catálogo y los métodos de selección, cálculo, cobro y generación del ticket. |
-| `Consultas.cs` | Recorre las colecciones para mostrar caja, historial, informe y ficha. |
-| `Consola.cs` | Reúne las lecturas, validaciones de entrada y formato de importes. |
+Todo el código C# de la aplicación está en `Program.cs`, dentro de la clase `Program`. Los métodos estáticos se agrupan en regiones plegables.
 
-El ejemplo usa métodos estáticos. Por ejemplo, `ElegirExtras` devuelve una lista, `CalcularDescuento` devuelve un importe y `MostrarInforme` recibe la matriz y muestra sus datos por consola. Los archivos agrupan métodos y datos fijos del catálogo.
+| Región | Responsabilidad |
+| --- | --- |
+| Programa principal y menú | `Main` inicializa las listas, el diccionario de tickets y la matriz de la sesión. Coordina el menú y pasa esos datos a los métodos que los necesitan. |
+| Catálogo y precios | Reúne las opciones y precios fijos del catálogo y calcula el importe de los extras y el descuento. |
+| Selección de pizza y extras | Muestra las opciones de tamaño y entrega con su precio. Permite añadir y quitar extras. |
+| Registro, cobro y ticket | Prepara el pedido y su desglose, comprueba el pago y registra el pedido cobrado con su ticket. |
+| Caja, historial e informes | Muestra la caja, el historial con sus tickets, el recuento por tamaño y entrega y la ficha opcional con `ArrayList`. |
+| Lectura y validación de datos | Lee y valida las entradas y da formato a los importes. |
+
+`ElegirExtras` devuelve una lista, `CalcularDescuento` devuelve un importe y `MostrarInforme` recibe la matriz y muestra sus datos por consola.
 
 ## Prueba de una sesión
 
