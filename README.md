@@ -2,19 +2,19 @@
 
 Aplicación de consola de **Introducción a la Programación de 2.º de SMR** del CI María Ana Sanz. La pizzería prepara y cobra pedidos y, en esta unidad, también permite recuperar tickets y analizar las ventas de la sesión. Cada estudiante parte del proyecto de su propio negocio de la UT2.
 
-[Cheesy Pete’s en la UT2](https://github.com/murizmata/Chessy-Pete-s/tree/main)
+[Cheesy Pete’s en GitHub](https://github.com/murizmata/Chessy-Pete-s/tree/main)
 
 ## Ejecutar
 
 Ejecuta estos comandos con el **SDK de .NET 10** y Git instalados.
 
 ```bash
-git clone --branch ut3 https://github.com/murizmata/Chessy-Pete-s.git
+git clone --branch main https://github.com/murizmata/Chessy-Pete-s.git
 cd Chessy-Pete-s
 dotnet run
 ```
 
-Si ya tienes el repositorio clonado, ejecuta `git fetch origin` y `git switch ut3` desde su carpeta. También puedes abrir la rama `ut3` en GitHub y elegir **Code → Download ZIP**.
+Si ya tienes el repositorio clonado, ejecuta `git switch main` y `git pull origin main` desde su carpeta. También puedes abrir la rama `main` en GitHub y elegir **Code → Download ZIP**.
 
 ## Qué hace la aplicación
 

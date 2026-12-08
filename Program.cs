@@ -66,13 +66,16 @@ class Program
     #region Catálogo y precios
 
     // Los nombres y los precios se corresponden por posición.
-    static readonly string[] Tamanos = { "Pequeña", "Mediana", "Grande" };
-    static readonly decimal[] PreciosTamanos = { 6m, 9m, 12m };
+    // Uso una inicial mayúscula para identificar los datos fijos del catálogo.
+    // Declaro estos arrays con static para que pertenezcan a la clase Program.
+    // Así, Main y los demás métodos estáticos pueden consultar el mismo catálogo sin crear un objeto de Program.
+    static string[] Tamanos = { "Pequeña", "Mediana", "Grande" };
+    static decimal[] PreciosTamanos = { 6m, 9m, 12m };
 
-    static readonly string[] Entregas = { "Recogida en local", "Reparto a domicilio" };
-    static readonly decimal[] SuplementosEntregas = { 0m, 2.50m };
+    static string[] Entregas = { "Recogida en local", "Reparto a domicilio" };
+    static decimal[] SuplementosEntregas = { 0m, 2.50m };
 
-    static readonly Dictionary<string, decimal> PreciosExtras = new Dictionary<string, decimal>
+    static Dictionary<string, decimal> PreciosExtras = new Dictionary<string, decimal>
     {
         { "Jamón", 1.50m },
         { "Champiñones", 1m },
@@ -383,44 +386,49 @@ class Program
 
     static void MostrarInforme(int[,] pedidos, string[] tamanos, string[] entregas)
     {
+        const string separador = " | ";
+
         Console.WriteLine();
         Console.WriteLine("--- PEDIDOS COBRADOS POR TAMAÑO Y ENTREGA ---");
-        Console.Write($"{"Tamaño",-12}");
+        Console.Write("Tamaño");
 
         foreach (string entrega in entregas)
         {
-            Console.Write($"{entrega,22}");
+            Console.Write(separador + entrega);
         }
 
-        Console.WriteLine($"{"Total",8}");
+        Console.Write(separador + "Total");
+        Console.WriteLine();
 
         int[] totalesPorEntrega = new int[pedidos.GetLength(1)];
         int total = 0;
 
         for (int fila = 0; fila < pedidos.GetLength(0); fila++)
         {
-            Console.Write($"{tamanos[fila],-12}");
+            Console.Write(tamanos[fila]);
             int totalFila = 0;
 
             for (int columna = 0; columna < pedidos.GetLength(1); columna++)
             {
                 int cantidad = pedidos[fila, columna];
-                Console.Write($"{cantidad,22}");
+                Console.Write(separador + cantidad);
                 totalFila += cantidad;
                 totalesPorEntrega[columna] += cantidad;
             }
 
-            Console.WriteLine($"{totalFila,8}");
+            Console.Write(separador + totalFila);
+            Console.WriteLine();
             total += totalFila;
         }
 
-        Console.Write($"{"Total",-12}");
+        Console.Write("Total");
         foreach (int totalEntrega in totalesPorEntrega)
         {
-            Console.Write($"{totalEntrega,22}");
+            Console.Write(separador + totalEntrega);
         }
 
-        Console.WriteLine($"{total,8}");
+        Console.Write(separador + total);
+        Console.WriteLine();
     }
 
     // Ampliación: ficha de consulta con datos de varios tipos en un ArrayList.
@@ -457,10 +465,10 @@ class Program
 
         if (texto == null)
         {
-            Environment.Exit(0);
+            return "";
         }
 
-        return texto!;
+        return texto;
     }
 
     static string LeerTextoObligatorio(string mensaje)
@@ -484,11 +492,15 @@ class Program
     {
         int numero;
 
-        // TryParse escribe el valor en numero si reconoce un entero.
-        while (!int.TryParse(LeerLinea(mensaje), out numero))
+        do
         {
-            Console.WriteLine("Introduce un número entero.");
-        }
+            numero = int.Parse(LeerLinea(mensaje).Trim());
+            //Utilizo el valor 10.000 porque es lo suficientemente grande como para validar números enteros
+            if (numero < 0 || numero > 10000) 
+            {
+                Console.WriteLine("Introduce un número entero positivo.");
+            }
+        } while (numero < 0 || numero > 10000);
 
         return numero;
     }
@@ -514,10 +526,15 @@ class Program
     {
         decimal importe;
 
-        while (!decimal.TryParse(LeerLinea(mensaje), out importe))
+        do
         {
-            Console.WriteLine("Introduce un importe numérico.");
-        }
+            importe = decimal.Parse(LeerLinea(mensaje).Trim());
+            //Utilizo el valor 10.000 porque es lo suficientemente grande como para validar números decimales
+            if (importe < 0 || importe > 10000)
+            {
+                Console.WriteLine("Introduce un importe numérico.");
+            }
+        } while (importe < 0 || importe > 10000);
 
         return importe;
     }
