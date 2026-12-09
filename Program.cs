@@ -492,15 +492,7 @@ class Program
     {
         int numero;
 
-        do
-        {
-            numero = int.Parse(LeerLinea(mensaje).Trim());
-            //Utilizo el valor 10.000 porque es lo suficientemente grande como para validar números enteros
-            if (numero < 0 || numero > 10000) 
-            {
-                Console.WriteLine("Introduce un número entero positivo.");
-            }
-        } while (numero < 0 || numero > 10000);
+        numero = int.Parse(LeerLinea(mensaje).Trim());
 
         return numero;
     }
